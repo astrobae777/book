@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currently Reading Widget</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            /* Preset 1: Strawberry Ice Cream Pink */
+            --card-bg: #FFFFFF;
+            --accent-main: #E86A92;
+            --accent-soft: #FDE8EF;
+            --border-glow: #F9C5D5;
+            --shadow-primary: rgba(232, 106, 146, 0.15);
+            --text-main: #2D2325;
+            --text-muted: #82636C;
+            --text-accent: #D44D76;
+            --capsule-bg: #FDF0F4;
+        }
+
+        /* Preset 2: Rose Champagne */
+        [data-theme="rose"] {
+            --card-bg: #FFFFFF;
+            --accent-main: #C87B7B;
+            --accent-soft: #F4E4E1;
+            --border-glow: #EAD0CC;
+            --shadow-primary: rgba(184, 115, 115, 0.12);
+            --text-main: #2D2325;
+            --text-muted: #7A696B;
+            --text-accent: #A85252;
+            --capsule-bg: #F7EBE8;
+        }
+
+        /* Preset 3: Soft Vanilla Cashmere */
+        [data-theme="vanilla"] {
+            --card-bg: #FFFFFF;
+            --accent-main: #B08D57;
+            --accent-soft: #F2EBE0;
+            --border-glow: #E4D9C8;
+            --shadow-primary: rgba(160, 130, 80, 0.12);
+            --text-main: #2B261F;
+            --text-muted: #756D60;
+            --text-accent: #926E38;
+            --capsule-bg: #F5EFE4;
+        }
+
+        /* Preset 4: Muted Sage Mist */
+        [data-theme="sage"] {
+            --card-bg: #FFFFFF;
+            --accent-main: #738A71;
+            --accent-soft: #E2E8E1;
+            --border-glow: #C9D5C7;
+            --shadow-primary: rgba(115, 138, 113, 0.12);
+            --text-main: #1F281E;
+            --text-muted: #626F60;
+            --text-accent: #526B50;
+            --capsule-bg: #E8EFE7;
+        }
+
+        body {
+            background-color: transparent;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .serif-title {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-glow);
+            box-shadow: 0 12px 32px -4px var(--shadow-primary);
+            transition: all 0.3s ease;
+        }
+
+        .inner-box {
+            background: var(--accent-soft);
+            border: 1px solid var(--border-glow);
+            transition: all 0.3s ease;
+        }
+
+        .quick-btn {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-glow);
+            color: var(--text-accent);
+            transition: all 0.15s ease;
+        }
+
+        .quick-btn:hover {
+            border-color: var(--accent-main);
+            background-color: var(--capsule-bg);
+            transform: translateY(-1px);
+        }
+
+        .quick-btn:active {
+            transform: scale(0.96);
+        }
+
+        .book-cover-frame {
+            border: 1.5px solid var(--border-glow);
+            box-shadow: 0 6px 14px -3px var(--shadow-primary);
+            background: linear-gradient(145deg, var(--accent-soft), #FFFFFF);
+        }
+
+        .progress-bar-fill {
+            background-color: var(--accent-main);
+            transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .theme-btn {
+            border: 1px solid #E5E7EB;
+            color: #374151;
+            font-weight: 600;
+        }
+        .theme-btn:hover {
+            background-color: #F3F4F6;
+        }
+
+        .text-accent-color {
+            color: var(--text-accent);
+        }
+
+        .text-muted-color {
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-2">
+
+    <!-- COMPACT MAIN CONTAINER -->
+    <div class="w-full max-w-[285px] glass-card rounded-2xl p-4 relative overflow-hidden">
+
+        <!-- HEADER ROW: LABEL, BOOK SWITCHER & THEME TOGGLE -->
+        <div class="flex items-center justify-between pb-2 border-b border-gray-100 mb-3">
+            <div>
+                <span class="text-[9px] font-bold tracking-widest uppercase text-muted-color block">
+                    CURRENTLY READING
+                </span>
+                <div class="flex items-center gap-1.5">
+                    <span id="book-counter-badge" class="text-[10px] font-bold text-accent-color">Book 1 of 2</span>
+                    <button onclick="cycleBook(1)" id="next-book-btn" class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors" title="Switch book">
+                        Switch ↻
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1">
+                <button onclick="openBookModal('add')" class="p-1 rounded-full hover:bg-gray-100 transition-colors text-accent-color" title="Add New Book">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                </button>
+                <button onclick="openBookModal('edit')" class="p-1 rounded-full hover:bg-gray-100 transition-colors text-gray-500" title="Edit Book & Cover">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                    </svg>
+                </button>
+                <button onclick="toggleThemeMenu()" aria-label="Toggle Theme Menu" class="p-1 rounded-full hover:bg-gray-100 transition-colors text-gray-600">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- THEME SELECTION MENU -->
+        <div id="theme-menu" class="hidden mb-3 p-2 bg-gray-50 rounded-xl border border-gray-200 flex flex-col gap-1 shadow-sm">
+            <span class="text-[9px] font-bold uppercase tracking-wider text-gray-500 px-1">Select Palette</span>
+            <button onclick="changeTheme('strawberry')" class="theme-btn flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] bg-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#E86A92]"></span>
+                <span>Strawberry Ice Cream</span>
+            </button>
+            <button onclick="changeTheme('rose')" class="theme-btn flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] bg-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#C87B7B]"></span>
+                <span>Rose Champagne</span>
+            </button>
+            <button onclick="changeTheme('vanilla')" class="theme-btn flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] bg-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#B08D57]"></span>
+                <span>Vanilla Cashmere</span>
+            </button>
+            <button onclick="changeTheme('sage')" class="theme-btn flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] bg-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#738A71]"></span>
+                <span>Sage Mist</span>
+            </button>
+        </div>
+
+        <!-- BOOK COVER & DETAILS ROW -->
+        <div class="flex items-center gap-3 mb-3">
+            <!-- Cover Thumbnail -->
+            <div onclick="openBookModal('edit')" class="book-cover-frame w-14 h-20 rounded-xl overflow-hidden shrink-0 relative cursor-pointer group flex items-center justify-center" title="Click to change cover">
+                <img id="book-cover-img" src="" alt="Book Cover" class="w-full h-full object-cover hidden">
+                <div id="book-cover-fallback" class="w-full h-full flex flex-col items-center justify-center p-1.5 text-center">
+                    <span class="text-base mb-0.5">📖</span>
+                    <span id="cover-fallback-title" class="serif-title text-[9px] font-bold leading-tight line-clamp-3 text-accent-color">Atomic Habits</span>
+                </div>
+                <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-[9px] font-bold text-white">
+                    Cover
+                </div>
+            </div>
+
+            <!-- Title, Author & Status -->
+            <div class="min-w-0 flex-1">
+                <span id="book-tag" class="inline-block px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider mb-1" style="background-color: var(--accent-soft); color: var(--text-accent);">
+                    In Progress ✨
+                </span>
+                <h1 id="book-title" class="serif-title text-xl font-bold leading-tight truncate" style="color: var(--text-main);">
+                    Atomic Habits
+                </h1>
+                <p id="book-author" class="text-[11px] font-medium text-muted-color truncate mt-0.5">
+                    James Clear
+                </p>
+                <p id="pages-left-text" class="text-[10px] font-semibold text-accent-color mt-1">
+                    178 pages left
+                </p>
+            </div>
+        </div>
+
+        <!-- PROGRESS BAR & QUICK PAGE INCREMENTS -->
+        <div class="inner-box rounded-xl p-2.5">
+            <div class="flex items-center justify-between mb-1.5">
+                <span id="page-fraction" class="text-[11px] font-bold" style="color: var(--text-main);">
+                    142 / 320 pages
+                </span>
+                <span id="progress-percent" class="text-[11px] font-extrabold text-accent-color">
+                    44%
+                </span>
+            </div>
+
+            <!-- Progress Track -->
+            <div class="w-full bg-white/80 rounded-full h-2 mb-2.5 overflow-hidden border border-gray-200/80">
+                <div id="progress-bar" class="progress-bar-fill h-full rounded-full" style="width: 44%;"></div>
+            </div>
+
+            <!-- Quick Add Pages Controls (+10, +20, Custom) -->
+            <div class="grid grid-cols-3 gap-1.5">
+                <button onclick="addPages(10)" class="quick-btn py-1.5 rounded-lg text-[10px] font-bold">
+                    +10p
+                </button>
+                <button onclick="addPages(20)" class="quick-btn py-1.5 rounded-lg text-[10px] font-bold">
+                    +20p
+                </button>
+                <button onclick="toggleCustomPageInput()" class="quick-btn py-1.5 rounded-lg text-[10px] font-bold" title="Set exact page">
+                    Page #
+                </button>
+            </div>
+
+            <!-- Collapsible Exact Page Input -->
+            <div id="custom-page-row" class="hidden mt-2 pt-2 border-t border-white/70 flex items-center gap-1.5">
+                <input type="number" id="exact-page-input" min="0" placeholder="Current page..." class="w-full px-2 py-1 rounded-lg border border-gray-200 bg-white text-[11px] font-semibold focus:outline-none">
+                <button onclick="applyExactPage()" class="px-2.5 py-1 rounded-lg text-[10px] font-bold text-white shrink-0" style="background-color: var(--accent-main);">
+                    Set
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ADD / EDIT BOOK & COVER MODAL -->
+    <div id="book-modal" class="hidden fixed inset-0 bg-black/30 backdrop-blur-xs flex items-center justify-center p-3 z-50">
+        <div class="bg-white rounded-2xl p-4 w-full max-w-[270px] shadow-2xl border border-gray-100">
+            <div class="flex items-center justify-between mb-2.5">
+                <h3 id="modal-heading" class="serif-title text-lg font-bold" style="color: var(--text-main);">Edit Book</h3>
+                <button id="delete-book-btn" onclick="deleteCurrentBook()" class="text-[10px] font-bold text-red-400 hover:text-red-600 transition-colors">
+                    Delete
+                </button>
+            </div>
+
+            <div class="space-y-2.5">
+                <div>
+                    <label class="text-[9px] font-bold uppercase tracking-wider text-muted-color block mb-0.5">Book Title</label>
+                    <input type="text" id="modal-title" placeholder="e.g. The Mountain Is You" class="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="text-[9px] font-bold uppercase tracking-wider text-muted-color block mb-0.5">Author</label>
+                    <input type="text" id="modal-author" placeholder="e.g. Brianna Wiest" class="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="text-[9px] font-bold uppercase tracking-wider text-muted-color block mb-0.5">Current Page</label>
+                        <input type="number" id="modal-current" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="text-[9px] font-bold uppercase tracking-wider text-muted-color block mb-0.5">Total Pages</label>
+                        <input type="number" id="modal-total" min="1" value="300" class="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-[9px] font-bold uppercase tracking-wider text-muted-color block mb-1">Book Cover</label>
+                    <div class="flex items-center gap-1.5 mb-1.5">
+                        <label class="flex-1 cursor-pointer py-1.5 px-2.5 rounded-xl border border-dashed border-gray-300 hover:border-current text-[11px] font-bold text-accent-color bg-gray-50/70 flex items-center justify-center gap-1.5 transition-colors">
+                            <span>📁 Upload Image</span>
+                            <input type="file" id="modal-cover-file" accept="image/*" onchange="handleCoverUpload(event)" class="hidden">
+                        </label>
+                        <button type="button" id="clear-cover-btn" onclick="clearModalCover()" class="hidden px-2 py-1.5 rounded-xl border border-gray-200 text-[10px] font-bold text-gray-500 hover:text-red-500 transition-colors" title="Remove cover">
+                            ✕
+                        </button>
+                    </div>
+                    <input type="text" id="modal-cover" oninput="updateCoverPreviewNote()" placeholder="Or paste image URL (https://...)" class="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs focus:outline-none">
+                    <span id="cover-upload-status" class="hidden text-[9px] font-semibold text-accent-color block mt-1">✓ Cover image ready</span>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-1.5 mt-4">
+                <button onclick="closeBookModal()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold text-gray-500 hover:bg-gray-100 transition-colors">Cancel</button>
+                <button onclick="saveBookModal()" class="px-3.5 py-1.5 rounded-xl text-[11px] font-bold text-white transition-colors" style="background-color: var(--accent-main);">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Web Audio API Sound Feedback
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playChime() {
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(659.25, audioCtx.currentTime + 0.12);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } catch (e) {}
+        }
+
+        function playClick() {
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(45, audioCtx.currentTime + 0.04);
+                gain.gain.setValueAtTime(0.09, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.04);
+            } catch (e) {}
+        }
+
+        // Default Starter Books
+        let books = [
+            {
+                id: 'b1',
+                title: 'The Mountain Is You',
+                author: 'Brianna Wiest',
+                currentPage: 118,
+                totalPages: 248,
+                coverUrl: 'https://covers.openlibrary.org/b/isbn/9781949759228-M.jpg'
+            },
+            {
+                id: 'b2',
+                title: 'Atomic Habits',
+                author: 'James Clear',
+                currentPage: 142,
+                totalPages: 320,
+                coverUrl: 'https://covers.openlibrary.org/b/isbn/9780735211292-M.jpg'
+            }
+        ];
+
+        let activeBookIndex = 0;
+        let modalMode = 'edit';
+        let uploadedCoverDataUrl = '';
+
+        function handleCoverUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    // Resize cleanly to fit thumbnail without exceeding localStorage quota
+                    const maxDim = 260;
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > height && width > maxDim) {
+                        height = Math.round((height * maxDim) / width);
+                        width = maxDim;
+                    } else if (height > maxDim) {
+                        width = Math.round((width * maxDim) / height);
+                        height = maxDim;
+                    }
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    uploadedCoverDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                    document.getElementById('modal-cover').value = '';
+                    document.getElementById('cover-upload-status').innerText = `✓ Uploaded: ${file.name}`;
+                    document.getElementById('cover-upload-status').classList.remove('hidden');
+                    document.getElementById('clear-cover-btn').classList.remove('hidden');
+                    playChime();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearModalCover() {
+            playClick();
+            uploadedCoverDataUrl = '';
+            document.getElementById('modal-cover').value = '';
+            document.getElementById('modal-cover-file').value = '';
+            document.getElementById('cover-upload-status').classList.add('hidden');
+            document.getElementById('clear-cover-btn').classList.add('hidden');
+        }
+
+        function updateCoverPreviewNote() {
+            const urlVal = document.getElementById('modal-cover').value.trim();
+            if (urlVal) {
+                uploadedCoverDataUrl = '';
+                document.getElementById('cover-upload-status').classList.add('hidden');
+                document.getElementById('clear-cover-btn').classList.remove('hidden');
+            } else if (!uploadedCoverDataUrl) {
+                document.getElementById('clear-cover-btn').classList.add('hidden');
+            }
+        }
+
+        function renderBook() {
+            if (books.length === 0) {
+                books = [{
+                    id: Date.now().toString(),
+                    title: 'New Book',
+                    author: 'Author Name',
+                    currentPage: 0,
+                    totalPages: 250,
+                    coverUrl: ''
+                }];
+                activeBookIndex = 0;
+            }
+
+            if (activeBookIndex >= books.length) {
+                activeBookIndex = 0;
+            }
+
+            const book = books[activeBookIndex];
+            const safeTotal = Math.max(1, Number(book.totalPages) || 1);
+            const safeCurrent = Math.min(safeTotal, Math.max(0, Number(book.currentPage) || 0));
+            const pct = Math.round((safeCurrent / safeTotal) * 100);
+            const pagesLeft = Math.max(0, safeTotal - safeCurrent);
+
+            // Header Book Counter & Switch Visibility
+            document.getElementById('book-counter-badge').innerText = `Book ${activeBookIndex + 1} of ${books.length}`;
+            const switchBtn = document.getElementById('next-book-btn');
+            if (books.length > 1) {
+                switchBtn.classList.remove('hidden');
+            } else {
+                switchBtn.classList.add('hidden');
+            }
+
+            // Cover Image & Fallback
+            const imgEl = document.getElementById('book-cover-img');
+            const fallbackEl = document.getElementById('book-cover-fallback');
+            document.getElementById('cover-fallback-title').innerText = book.title;
+
+            if (book.coverUrl && book.coverUrl.trim() !== '') {
+                imgEl.src = book.coverUrl.trim();
+                imgEl.onload = () => {
+                    imgEl.classList.remove('hidden');
+                    fallbackEl.classList.add('hidden');
+                };
+                imgEl.onerror = () => {
+                    imgEl.classList.add('hidden');
+                    fallbackEl.classList.remove('hidden');
+                };
+            } else {
+                imgEl.classList.add('hidden');
+                fallbackEl.classList.remove('hidden');
+            }
+
+            // Text & Progress
+            document.getElementById('book-title').innerText = book.title;
+            document.getElementById('book-author').innerText = book.author || 'Unknown Author';
+            document.getElementById('page-fraction').innerText = `${safeCurrent} / ${safeTotal} pages`;
+            document.getElementById('progress-percent').innerText = `${pct}%`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+
+            const tagEl = document.getElementById('book-tag');
+            const leftEl = document.getElementById('pages-left-text');
+            if (safeCurrent >= safeTotal) {
+                tagEl.innerText = 'Finished 🎉';
+                leftEl.innerText = 'Completed!';
+            } else {
+                tagEl.innerText = 'In Progress ✨';
+                leftEl.innerText = `${pagesLeft} ${pagesLeft === 1 ? 'page' : 'pages'} left`;
+            }
+        }
+
+        function addPages(delta) {
+            const book = books[activeBookIndex];
+            if (!book) return;
+
+            const safeTotal = Math.max(1, Number(book.totalPages) || 1);
+            const nextVal = Math.min(safeTotal, Math.max(0, (Number(book.currentPage) || 0) + delta));
+
+            if (delta > 0) {
+                playChime();
+            } else {
+                playClick();
+            }
+
+            book.currentPage = nextVal;
+            renderBook();
+            saveState();
+        }
+
+        function toggleCustomPageInput() {
+            playClick();
+            const row = document.getElementById('custom-page-row');
+            const input = document.getElementById('exact-page-input');
+            row.classList.toggle('hidden');
+            if (!row.classList.contains('hidden')) {
+                input.value = books[activeBookIndex]?.currentPage || 0;
+                input.focus();
+            }
+        }
+
+        function applyExactPage() {
+            const book = books[activeBookIndex];
+            if (!book) return;
+            const val = parseInt(document.getElementById('exact-page-input').value, 10);
+            if (isNaN(val)) return;
+
+            playChime();
+            const safeTotal = Math.max(1, Number(book.totalPages) || 1);
+            book.currentPage = Math.min(safeTotal, Math.max(0, val));
+            document.getElementById('custom-page-row').classList.add('hidden');
+            renderBook();
+            saveState();
+        }
+
+        function cycleBook(step) {
+            if (books.length <= 1) return;
+            playClick();
+            activeBookIndex = (activeBookIndex + step + books.length) % books.length;
+            document.getElementById('custom-page-row').classList.add('hidden');
+            renderBook();
+            saveState();
+        }
+
+        // Modal Logic
+        function openBookModal(mode) {
+            playClick();
+            modalMode = mode;
+            uploadedCoverDataUrl = '';
+            document.getElementById('modal-cover-file').value = '';
+            const heading = document.getElementById('modal-heading');
+            const delBtn = document.getElementById('delete-book-btn');
+            const statusEl = document.getElementById('cover-upload-status');
+            const clearBtn = document.getElementById('clear-cover-btn');
+
+            if (mode === 'add') {
+                heading.innerText = 'Add New Book';
+                delBtn.classList.add('hidden');
+                document.getElementById('modal-title').value = '';
+                document.getElementById('modal-author').value = '';
+                document.getElementById('modal-current').value = 0;
+                document.getElementById('modal-total').value = 300;
+                document.getElementById('modal-cover').value = '';
+                statusEl.classList.add('hidden');
+                clearBtn.classList.add('hidden');
+            } else {
+                const book = books[activeBookIndex];
+                heading.innerText = 'Edit Book & Cover';
+                if (books.length > 1) {
+                    delBtn.classList.remove('hidden');
+                } else {
+                    delBtn.classList.add('hidden');
+                }
+                document.getElementById('modal-title').value = book.title;
+                document.getElementById('modal-author').value = book.author;
+                document.getElementById('modal-current').value = book.currentPage;
+                document.getElementById('modal-total').value = book.totalPages;
+
+                const existingCover = book.coverUrl || '';
+                if (existingCover.startsWith('data:image')) {
+                    uploadedCoverDataUrl = existingCover;
+                    document.getElementById('modal-cover').value = '';
+                    statusEl.innerText = '✓ Custom cover image uploaded';
+                    statusEl.classList.remove('hidden');
+                    clearBtn.classList.remove('hidden');
+                } else {
+                    document.getElementById('modal-cover').value = existingCover;
+                    statusEl.classList.add('hidden');
+                    if (existingCover) {
+                        clearBtn.classList.remove('hidden');
+                    } else {
+                        clearBtn.classList.add('hidden');
+                    }
+                }
+            }
+
+            document.getElementById('book-modal').classList.remove('hidden');
+        }
+
+        function closeBookModal() {
+            playClick();
+            document.getElementById('book-modal').classList.add('hidden');
+        }
+
+        function saveBookModal() {
+            const title = document.getElementById('modal-title').value.trim();
+            if (!title) return;
+
+            const author = document.getElementById('modal-author').value.trim() || 'Unknown Author';
+            const totalPages = Math.max(1, parseInt(document.getElementById('modal-total').value, 10) || 100);
+            const currentPage = Math.min(totalPages, Math.max(0, parseInt(document.getElementById('modal-current').value, 10) || 0));
+            const coverUrl = uploadedCoverDataUrl || document.getElementById('modal-cover').value.trim();
+
+            playChime();
+
+            if (modalMode === 'add') {
+                books.push({
+                    id: Date.now().toString(),
+                    title,
+                    author,
+                    currentPage,
+                    totalPages,
+                    coverUrl
+                });
+                activeBookIndex = books.length - 1;
+            } else {
+                const book = books[activeBookIndex];
+                book.title = title;
+                book.author = author;
+                book.currentPage = currentPage;
+                book.totalPages = totalPages;
+                book.coverUrl = coverUrl;
+            }
+
+            closeBookModal();
+            renderBook();
+            saveState();
+        }
+
+        function deleteCurrentBook() {
+            if (books.length <= 1) return;
+            playClick();
+            books.splice(activeBookIndex, 1);
+            activeBookIndex = Math.max(0, activeBookIndex - 1);
+            closeBookModal();
+            renderBook();
+            saveState();
+        }
+
+        // Theme Menu
+        function toggleThemeMenu() {
+            playClick();
+            document.getElementById('theme-menu').classList.toggle('hidden');
+        }
+
+        function changeTheme(themeName) {
+            playChime();
+            const root = document.documentElement;
+            if (themeName === 'strawberry') {
+                root.removeAttribute('data-theme');
+            } else {
+                root.setAttribute('data-theme', themeName);
+            }
+            try {
+                localStorage.setItem('boss_reading_theme', themeName);
+            } catch (e) {}
+            document.getElementById('theme-menu').classList.add('hidden');
+        }
+
+        // Persistence
+        function saveState() {
+            try {
+                localStorage.setItem('boss_reading_widget_data', JSON.stringify({
+                    books,
+                    activeBookIndex
+                }));
+            } catch (e) {}
+        }
+
+        function loadState() {
+            try {
+                const savedTheme = localStorage.getItem('boss_reading_theme');
+                if (savedTheme) changeTheme(savedTheme);
+
+                const raw = localStorage.getItem('boss_reading_widget_data');
+                if (raw) {
+                    const data = JSON.parse(raw);
+                    if (Array.isArray(data.books) && data.books.length > 0) {
+                        books = data.books;
+                    }
+                    if (typeof data.activeBookIndex === 'number') {
+                        activeBookIndex = data.activeBookIndex;
+                    }
+                }
+            } catch (e) {}
+        }
+
+        window.onload = function() {
+            loadState();
+            renderBook();
+        };
+    </script>
+</body>
+</html>
