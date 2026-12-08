@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,65 +6,151 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Currently Reading Widget</title>
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
         :root {
-            /* Preset 1: Strawberry Ice Cream Pink */
+            /* 1. Aqua — Default */
             --card-bg: #FFFFFF;
-            --accent-main: #E86A92;
-            --accent-soft: #FDE8EF;
-            --border-glow: #F9C5D5;
-            --shadow-primary: rgba(232, 106, 146, 0.15);
-            --text-main: #2D2325;
-            --text-muted: #82636C;
-            --text-accent: #D44D76;
-            --capsule-bg: #FDF0F4;
+            --accent-main: #74BFB8;
+            --accent-soft: #F1FAF9;
+            --border-glow: #C2E8E4;
+            --shadow-primary: rgba(116, 191, 184, 0.17);
+            --text-main: #2D3534;
+            --text-muted: #5F7573;
+            --text-accent: #3A7A74;
+            --capsule-bg: #D9EFEA;
+            --track-bg: #FFFFFF;
         }
 
-        /* Preset 2: Rose Champagne */
-        [data-theme="rose"] {
+        /* 2. Mint */
+        [data-theme="mint"] {
             --card-bg: #FFFFFF;
-            --accent-main: #C87B7B;
-            --accent-soft: #F4E4E1;
-            --border-glow: #EAD0CC;
-            --shadow-primary: rgba(184, 115, 115, 0.12);
-            --text-main: #2D2325;
-            --text-muted: #7A696B;
-            --text-accent: #A85252;
-            --capsule-bg: #F7EBE8;
+            --accent-main: #7EC49E;
+            --accent-soft: #F2FAF5;
+            --border-glow: #C5EAD6;
+            --shadow-primary: rgba(126, 196, 158, 0.17);
+            --text-main: #2D3731;
+            --text-muted: #5F7468;
+            --text-accent: #3E7B59;
+            --capsule-bg: #DCEEE3;
+            --track-bg: #FFFFFF;
         }
 
-        /* Preset 3: Soft Vanilla Cashmere */
-        [data-theme="vanilla"] {
+        /* 3. Lemon Ice Cream */
+        [data-theme="lemon"] {
             --card-bg: #FFFFFF;
-            --accent-main: #B08D57;
-            --accent-soft: #F2EBE0;
-            --border-glow: #E4D9C8;
-            --shadow-primary: rgba(160, 130, 80, 0.12);
-            --text-main: #2B261F;
-            --text-muted: #756D60;
-            --text-accent: #926E38;
-            --capsule-bg: #F5EFE4;
+            --accent-main: #DFC96B;
+            --accent-soft: #FDF9E8;
+            --border-glow: #F5E6A6;
+            --shadow-primary: rgba(223, 201, 107, 0.18);
+            --text-main: #383426;
+            --text-muted: #756E56;
+            --text-accent: #826921;
+            --capsule-bg: #F2E8BE;
+            --track-bg: #FFFFFF;
         }
 
-        /* Preset 4: Muted Sage Mist */
-        [data-theme="sage"] {
+        /* 4. Ice Blue */
+        [data-theme="ice-blue"] {
             --card-bg: #FFFFFF;
-            --accent-main: #738A71;
-            --accent-soft: #E2E8E1;
-            --border-glow: #C9D5C7;
-            --shadow-primary: rgba(115, 138, 113, 0.12);
-            --text-main: #1F281E;
-            --text-muted: #626F60;
-            --text-accent: #526B50;
-            --capsule-bg: #E8EFE7;
+            --accent-main: #86B6DB;
+            --accent-soft: #F2F8FC;
+            --border-glow: #C5E0F5;
+            --shadow-primary: rgba(134, 182, 219, 0.18);
+            --text-main: #29343D;
+            --text-muted: #5E6F7D;
+            --text-accent: #3C6A8F;
+            --capsule-bg: #DCECF8;
+            --track-bg: #FFFFFF;
+        }
+
+        /* 5. Powder Rose */
+        [data-theme="powder-rose"] {
+            --card-bg: #FFFFFF;
+            --accent-main: #D996AA;
+            --accent-soft: #FBF4F6;
+            --border-glow: #E9C6D0;
+            --shadow-primary: rgba(217, 150, 170, 0.17);
+            --text-main: #352B2E;
+            --text-muted: #7D6D72;
+            --text-accent: #7A4B59;
+            --capsule-bg: #EFE2E6;
+            --track-bg: #FFFFFF;
+        }
+
+        /* 6. Apricot */
+        [data-theme="apricot"] {
+            --card-bg: #FFFFFF;
+            --accent-main: #E09E7A;
+            --accent-soft: #FCF5F0;
+            --border-glow: #F5D2BE;
+            --shadow-primary: rgba(224, 158, 122, 0.17);
+            --text-main: #382E29;
+            --text-muted: #7A685F;
+            --text-accent: #854E32;
+            --capsule-bg: #F3E4DA;
+            --track-bg: #FFFFFF;
+        }
+
+        /* 7. Cotton Candy */
+        [data-theme="cotton-candy"] {
+            --card-bg: #FFFFFF;
+            --accent-main: #E39AC6;
+            --accent-soft: #FCF3F9;
+            --border-glow: #F4C7E3;
+            --shadow-primary: rgba(227, 154, 198, 0.17);
+            --text-main: #382C35;
+            --text-muted: #7A6371;
+            --text-accent: #85436B;
+            --capsule-bg: #F2DFEB;
+            --track-bg: #FFFFFF;
+        }
+
+        /* 8. Mint Dew */
+        [data-theme="mint-dew"] {
+            --card-bg: #FFFFFF;
+            --accent-main: #75BFA8;
+            --accent-soft: #F1FAF7;
+            --border-glow: #C2E8DC;
+            --shadow-primary: rgba(117, 191, 168, 0.17);
+            --text-main: #2B3531;
+            --text-muted: #5E756E;
+            --text-accent: #387A65;
+            --capsule-bg: #D8EFE7;
+            --track-bg: #FFFFFF;
+        }
+
+        /* 9. Pistachio */
+        [data-theme="pistachio"] {
+            --card-bg: #FFFFFF;
+            --accent-main: #9BB87E;
+            --accent-soft: #F6F9F2;
+            --border-glow: #D6E6C3;
+            --shadow-primary: rgba(155, 184, 126, 0.17);
+            --text-main: #30372B;
+            --text-muted: #68735E;
+            --text-accent: #55703A;
+            --capsule-bg: #E4ECD9;
+            --track-bg: #FFFFFF;
+        }
+
+        /* 10. Butterscotch */
+        [data-theme="butterscotch"] {
+            --card-bg: #FFFFFF;
+            --accent-main: #D4A16A;
+            --accent-soft: #FBF6F0;
+            --border-glow: #EED1B2;
+            --shadow-primary: rgba(212, 161, 106, 0.17);
+            --text-main: #352F29;
+            --text-muted: #786B5E;
+            --text-accent: #7F5325;
+            --capsule-bg: #EFE3D5;
+            --track-bg: #FFFFFF;
         }
 
         body {
@@ -118,13 +205,25 @@
             transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
+        .progress-track {
+            background-color: var(--track-bg);
+            border-color: var(--border-glow);
+        }
+
         .theme-btn {
             border: 1px solid #E5E7EB;
             color: #374151;
             font-weight: 600;
         }
+
         .theme-btn:hover {
             background-color: #F3F4F6;
+        }
+
+        .theme-btn.active {
+            border-color: var(--accent-main);
+            background-color: var(--accent-soft);
+            color: var(--text-accent);
         }
 
         .text-accent-color {
@@ -134,6 +233,31 @@
         .text-muted-color {
             color: var(--text-muted);
         }
+
+        .theme-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .modal-panel {
+            border: 1px solid var(--border-glow);
+        }
+
+        .modal-input:focus,
+        .page-input:focus {
+            border-color: var(--accent-main);
+            box-shadow: 0 0 0 2px var(--accent-soft);
+        }
+
+        .action-primary {
+            background-color: var(--accent-main);
+        }
+
+        .action-primary:hover {
+            filter: brightness(0.96);
+        }
     </style>
 </head>
 
@@ -142,7 +266,7 @@
     <!-- COMPACT MAIN CONTAINER -->
     <div class="w-full max-w-[285px] glass-card rounded-2xl p-4 relative overflow-hidden">
 
-        <!-- HEADER ROW: LABEL, BOOK SWITCHER & THEME TOGGLE -->
+        <!-- HEADER ROW -->
         <div class="flex items-center justify-between pb-2 border-b border-gray-100 mb-3">
             <div>
                 <span class="text-[9px] font-bold tracking-widest uppercase text-muted-color block">
@@ -162,12 +286,12 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
                     </svg>
                 </button>
-                <button onclick="openBookModal('edit')" class="p-1 rounded-full hover:bg-gray-100 transition-colors text-gray-500" title="Edit Book & Cover">
+                <button onclick="openBookModal('edit')" class="p-1 rounded-full hover:bg-gray-100 transition-colors text-accent-color" title="Edit Book & Cover">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
                     </svg>
                 </button>
-                <button onclick="toggleThemeMenu()" aria-label="Toggle Theme Menu" class="p-1 rounded-full hover:bg-gray-100 transition-colors text-gray-600">
+                <button onclick="toggleThemeMenu()" aria-label="Toggle Theme Menu" class="p-1 rounded-full hover:bg-gray-100 transition-colors text-accent-color">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
                     </svg>
@@ -177,28 +301,62 @@
 
         <!-- THEME SELECTION MENU -->
         <div id="theme-menu" class="hidden mb-3 p-2 bg-gray-50 rounded-xl border border-gray-200 flex flex-col gap-1 shadow-sm">
-            <span class="text-[9px] font-bold uppercase tracking-wider text-gray-500 px-1">Select Palette</span>
-            <button onclick="changeTheme('strawberry')" class="theme-btn flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] bg-white">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#E86A92]"></span>
-                <span>Strawberry Ice Cream</span>
+            <span class="text-[9px] font-bold uppercase tracking-wider text-gray-500 px-1 mb-1">Select Palette</span>
+
+            <button onclick="changeTheme('aqua')" data-theme-choice="aqua" class="theme-btn flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] bg-white">
+                <span class="theme-dot" style="background:#74BFB8"></span>
+                <span>Aqua</span>
             </button>
-            <button onclick="changeTheme('rose')" class="theme-btn flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] bg-white">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#C87B7B]"></span>
-                <span>Rose Champagne</span>
+
+            <button onclick="changeTheme('mint')" data-theme-choice="mint" class="theme-btn flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] bg-white">
+                <span class="theme-dot" style="background:#7EC49E"></span>
+                <span>Mint</span>
             </button>
-            <button onclick="changeTheme('vanilla')" class="theme-btn flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] bg-white">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#B08D57]"></span>
-                <span>Vanilla Cashmere</span>
+
+            <button onclick="changeTheme('lemon')" data-theme-choice="lemon" class="theme-btn flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] bg-white">
+                <span class="theme-dot" style="background:#DFC96B"></span>
+                <span>Lemon Ice Cream</span>
             </button>
-            <button onclick="changeTheme('sage')" class="theme-btn flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] bg-white">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#738A71]"></span>
-                <span>Sage Mist</span>
+
+            <button onclick="changeTheme('ice-blue')" data-theme-choice="ice-blue" class="theme-btn flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] bg-white">
+                <span class="theme-dot" style="background:#86B6DB"></span>
+                <span>Ice Blue</span>
+            </button>
+
+            <button onclick="changeTheme('powder-rose')" data-theme-choice="powder-rose" class="theme-btn flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] bg-white">
+                <span class="theme-dot" style="background:#D996AA"></span>
+                <span>Powder Rose</span>
+            </button>
+
+            <button onclick="changeTheme('apricot')" data-theme-choice="apricot" class="theme-btn flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] bg-white">
+                <span class="theme-dot" style="background:#E09E7A"></span>
+                <span>Apricot</span>
+            </button>
+
+            <button onclick="changeTheme('cotton-candy')" data-theme-choice="cotton-candy" class="theme-btn flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] bg-white">
+                <span class="theme-dot" style="background:#E39AC6"></span>
+                <span>Cotton Candy</span>
+            </button>
+
+            <button onclick="changeTheme('mint-dew')" data-theme-choice="mint-dew" class="theme-btn flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] bg-white">
+                <span class="theme-dot" style="background:#75BFA8"></span>
+                <span>Mint Dew</span>
+            </button>
+
+            <button onclick="changeTheme('pistachio')" data-theme-choice="pistachio" class="theme-btn flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] bg-white">
+                <span class="theme-dot" style="background:#9BB87E"></span>
+                <span>Pistachio</span>
+            </button>
+
+            <button onclick="changeTheme('butterscotch')" data-theme-choice="butterscotch" class="theme-btn flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] bg-white">
+                <span class="theme-dot" style="background:#D4A16A"></span>
+                <span>Butterscotch</span>
             </button>
         </div>
 
         <!-- BOOK COVER & DETAILS ROW -->
         <div class="flex items-center gap-3 mb-3">
-            <!-- Cover Thumbnail -->
+
             <div onclick="openBookModal('edit')" class="book-cover-frame w-14 h-20 rounded-xl overflow-hidden shrink-0 relative cursor-pointer group flex items-center justify-center" title="Click to change cover">
                 <img id="book-cover-img" src="" alt="Book Cover" class="w-full h-full object-cover hidden">
                 <div id="book-cover-fallback" class="w-full h-full flex flex-col items-center justify-center p-1.5 text-center">
@@ -210,7 +368,6 @@
                 </div>
             </div>
 
-            <!-- Title, Author & Status -->
             <div class="min-w-0 flex-1">
                 <span id="book-tag" class="inline-block px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider mb-1" style="background-color: var(--accent-soft); color: var(--text-accent);">
                     In Progress ✨
@@ -239,11 +396,11 @@
             </div>
 
             <!-- Progress Track -->
-            <div class="w-full bg-white/80 rounded-full h-2 mb-2.5 overflow-hidden border border-gray-200/80">
+            <div class="progress-track w-full rounded-full h-2 mb-2.5 overflow-hidden border">
                 <div id="progress-bar" class="progress-bar-fill h-full rounded-full" style="width: 44%;"></div>
             </div>
 
-            <!-- Quick Add Pages Controls (+10, +20, Custom) -->
+            <!-- QUICK PAGE BUTTONS -->
             <div class="grid grid-cols-3 gap-1.5">
                 <button onclick="addPages(10)" class="quick-btn py-1.5 rounded-lg text-[10px] font-bold">
                     +10p
@@ -256,10 +413,10 @@
                 </button>
             </div>
 
-            <!-- Collapsible Exact Page Input -->
+            <!-- EXACT PAGE INPUT -->
             <div id="custom-page-row" class="hidden mt-2 pt-2 border-t border-white/70 flex items-center gap-1.5">
-                <input type="number" id="exact-page-input" min="0" placeholder="Current page..." class="w-full px-2 py-1 rounded-lg border border-gray-200 bg-white text-[11px] font-semibold focus:outline-none">
-                <button onclick="applyExactPage()" class="px-2.5 py-1 rounded-lg text-[10px] font-bold text-white shrink-0" style="background-color: var(--accent-main);">
+                <input type="number" id="exact-page-input" min="0" placeholder="Current page..." class="page-input w-full px-2 py-1 rounded-lg border border-gray-200 bg-white text-[11px] font-semibold focus:outline-none">
+                <button onclick="applyExactPage()" class="action-primary px-2.5 py-1 rounded-lg text-[10px] font-bold text-white shrink-0">
                     Set
                 </button>
             </div>
@@ -267,9 +424,9 @@
 
     </div>
 
-    <!-- ADD / EDIT BOOK & COVER MODAL -->
+    <!-- ADD / EDIT BOOK MODAL -->
     <div id="book-modal" class="hidden fixed inset-0 bg-black/30 backdrop-blur-xs flex items-center justify-center p-3 z-50">
-        <div class="bg-white rounded-2xl p-4 w-full max-w-[270px] shadow-2xl border border-gray-100">
+        <div class="modal-panel bg-white rounded-2xl p-4 w-full max-w-[270px] shadow-2xl">
             <div class="flex items-center justify-between mb-2.5">
                 <h3 id="modal-heading" class="serif-title text-lg font-bold" style="color: var(--text-main);">Edit Book</h3>
                 <button id="delete-book-btn" onclick="deleteCurrentBook()" class="text-[10px] font-bold text-red-400 hover:text-red-600 transition-colors">
@@ -280,22 +437,22 @@
             <div class="space-y-2.5">
                 <div>
                     <label class="text-[9px] font-bold uppercase tracking-wider text-muted-color block mb-0.5">Book Title</label>
-                    <input type="text" id="modal-title" placeholder="e.g. The Mountain Is You" class="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs focus:outline-none">
+                    <input type="text" id="modal-title" placeholder="e.g. The Mountain Is You" class="modal-input w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs focus:outline-none">
                 </div>
 
                 <div>
                     <label class="text-[9px] font-bold uppercase tracking-wider text-muted-color block mb-0.5">Author</label>
-                    <input type="text" id="modal-author" placeholder="e.g. Brianna Wiest" class="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs focus:outline-none">
+                    <input type="text" id="modal-author" placeholder="e.g. Brianna Wiest" class="modal-input w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs focus:outline-none">
                 </div>
 
                 <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="text-[9px] font-bold uppercase tracking-wider text-muted-color block mb-0.5">Current Page</label>
-                        <input type="number" id="modal-current" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs focus:outline-none">
+                        <input type="number" id="modal-current" min="0" value="0" class="modal-input w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs focus:outline-none">
                     </div>
                     <div>
                         <label class="text-[9px] font-bold uppercase tracking-wider text-muted-color block mb-0.5">Total Pages</label>
-                        <input type="number" id="modal-total" min="1" value="300" class="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs focus:outline-none">
+                        <input type="number" id="modal-total" min="1" value="300" class="modal-input w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs focus:outline-none">
                     </div>
                 </div>
 
@@ -310,20 +467,20 @@
                             ✕
                         </button>
                     </div>
-                    <input type="text" id="modal-cover" oninput="updateCoverPreviewNote()" placeholder="Or paste image URL (https://...)" class="w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs focus:outline-none">
+                    <input type="text" id="modal-cover" oninput="updateCoverPreviewNote()" placeholder="Or paste image URL (https://...)" class="modal-input w-full px-2.5 py-1.5 rounded-xl border border-gray-200 text-xs focus:outline-none">
                     <span id="cover-upload-status" class="hidden text-[9px] font-semibold text-accent-color block mt-1">✓ Cover image ready</span>
                 </div>
             </div>
 
             <div class="flex items-center justify-end gap-1.5 mt-4">
                 <button onclick="closeBookModal()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold text-gray-500 hover:bg-gray-100 transition-colors">Cancel</button>
-                <button onclick="saveBookModal()" class="px-3.5 py-1.5 rounded-xl text-[11px] font-bold text-white transition-colors" style="background-color: var(--accent-main);">Save</button>
+                <button onclick="saveBookModal()" class="action-primary px-3.5 py-1.5 rounded-xl text-[11px] font-bold text-white transition-colors">Save</button>
             </div>
         </div>
     </div>
 
     <script>
-        // Web Audio API Sound Feedback
+        // AUDIO FEEDBACK
         let audioCtx = null;
 
         function initAudio() {
@@ -366,7 +523,7 @@
             } catch (e) {}
         }
 
-        // Default Starter Books
+        // DEFAULT BOOKS
         let books = [
             {
                 id: 'b1',
@@ -390,18 +547,21 @@
         let modalMode = 'edit';
         let uploadedCoverDataUrl = '';
 
+        // COVER UPLOAD
         function handleCoverUpload(event) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
 
             const reader = new FileReader();
+
             reader.onload = function(e) {
                 const img = new Image();
+
                 img.onload = function() {
-                    // Resize cleanly to fit thumbnail without exceeding localStorage quota
                     const maxDim = 260;
                     let width = img.width;
                     let height = img.height;
+
                     if (width > height && width > maxDim) {
                         height = Math.round((height * maxDim) / width);
                         width = maxDim;
@@ -413,18 +573,23 @@
                     const canvas = document.createElement('canvas');
                     canvas.width = width;
                     canvas.height = height;
+
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, width, height);
 
                     uploadedCoverDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+
                     document.getElementById('modal-cover').value = '';
                     document.getElementById('cover-upload-status').innerText = `✓ Uploaded: ${file.name}`;
                     document.getElementById('cover-upload-status').classList.remove('hidden');
                     document.getElementById('clear-cover-btn').classList.remove('hidden');
+
                     playChime();
                 };
+
                 img.src = e.target.result;
             };
+
             reader.readAsDataURL(file);
         }
 
@@ -439,6 +604,7 @@
 
         function updateCoverPreviewNote() {
             const urlVal = document.getElementById('modal-cover').value.trim();
+
             if (urlVal) {
                 uploadedCoverDataUrl = '';
                 document.getElementById('cover-upload-status').classList.add('hidden');
@@ -448,6 +614,7 @@
             }
         }
 
+        // RENDER ACTIVE BOOK
         function renderBook() {
             if (books.length === 0) {
                 books = [{
@@ -471,26 +638,24 @@
             const pct = Math.round((safeCurrent / safeTotal) * 100);
             const pagesLeft = Math.max(0, safeTotal - safeCurrent);
 
-            // Header Book Counter & Switch Visibility
             document.getElementById('book-counter-badge').innerText = `Book ${activeBookIndex + 1} of ${books.length}`;
-            const switchBtn = document.getElementById('next-book-btn');
-            if (books.length > 1) {
-                switchBtn.classList.remove('hidden');
-            } else {
-                switchBtn.classList.add('hidden');
-            }
 
-            // Cover Image & Fallback
+            const switchBtn = document.getElementById('next-book-btn');
+            switchBtn.classList.toggle('hidden', books.length <= 1);
+
             const imgEl = document.getElementById('book-cover-img');
             const fallbackEl = document.getElementById('book-cover-fallback');
+
             document.getElementById('cover-fallback-title').innerText = book.title;
 
             if (book.coverUrl && book.coverUrl.trim() !== '') {
                 imgEl.src = book.coverUrl.trim();
+
                 imgEl.onload = () => {
                     imgEl.classList.remove('hidden');
                     fallbackEl.classList.add('hidden');
                 };
+
                 imgEl.onerror = () => {
                     imgEl.classList.add('hidden');
                     fallbackEl.classList.remove('hidden');
@@ -500,7 +665,6 @@
                 fallbackEl.classList.remove('hidden');
             }
 
-            // Text & Progress
             document.getElementById('book-title').innerText = book.title;
             document.getElementById('book-author').innerText = book.author || 'Unknown Author';
             document.getElementById('page-fraction').innerText = `${safeCurrent} / ${safeTotal} pages`;
@@ -509,6 +673,7 @@
 
             const tagEl = document.getElementById('book-tag');
             const leftEl = document.getElementById('pages-left-text');
+
             if (safeCurrent >= safeTotal) {
                 tagEl.innerText = 'Finished 🎉';
                 leftEl.innerText = 'Completed!';
@@ -518,12 +683,16 @@
             }
         }
 
+        // ADD PAGES
         function addPages(delta) {
             const book = books[activeBookIndex];
             if (!book) return;
 
             const safeTotal = Math.max(1, Number(book.totalPages) || 1);
-            const nextVal = Math.min(safeTotal, Math.max(0, (Number(book.currentPage) || 0) + delta));
+            const nextVal = Math.min(
+                safeTotal,
+                Math.max(0, (Number(book.currentPage) || 0) + delta)
+            );
 
             if (delta > 0) {
                 playChime();
@@ -536,11 +705,15 @@
             saveState();
         }
 
+        // EXACT PAGE INPUT
         function toggleCustomPageInput() {
             playClick();
+
             const row = document.getElementById('custom-page-row');
             const input = document.getElementById('exact-page-input');
+
             row.classList.toggle('hidden');
+
             if (!row.classList.contains('hidden')) {
                 input.value = books[activeBookIndex]?.currentPage || 0;
                 input.focus();
@@ -550,32 +723,44 @@
         function applyExactPage() {
             const book = books[activeBookIndex];
             if (!book) return;
+
             const val = parseInt(document.getElementById('exact-page-input').value, 10);
             if (isNaN(val)) return;
 
             playChime();
+
             const safeTotal = Math.max(1, Number(book.totalPages) || 1);
             book.currentPage = Math.min(safeTotal, Math.max(0, val));
+
             document.getElementById('custom-page-row').classList.add('hidden');
+
             renderBook();
             saveState();
         }
 
+        // SWITCH BOOKS
         function cycleBook(step) {
             if (books.length <= 1) return;
+
             playClick();
+
             activeBookIndex = (activeBookIndex + step + books.length) % books.length;
+
             document.getElementById('custom-page-row').classList.add('hidden');
+
             renderBook();
             saveState();
         }
 
-        // Modal Logic
+        // BOOK MODAL
         function openBookModal(mode) {
             playClick();
+
             modalMode = mode;
             uploadedCoverDataUrl = '';
+
             document.getElementById('modal-cover-file').value = '';
+
             const heading = document.getElementById('modal-heading');
             const delBtn = document.getElementById('delete-book-btn');
             const statusEl = document.getElementById('cover-upload-status');
@@ -584,27 +769,28 @@
             if (mode === 'add') {
                 heading.innerText = 'Add New Book';
                 delBtn.classList.add('hidden');
+
                 document.getElementById('modal-title').value = '';
                 document.getElementById('modal-author').value = '';
                 document.getElementById('modal-current').value = 0;
                 document.getElementById('modal-total').value = 300;
                 document.getElementById('modal-cover').value = '';
+
                 statusEl.classList.add('hidden');
                 clearBtn.classList.add('hidden');
             } else {
                 const book = books[activeBookIndex];
+
                 heading.innerText = 'Edit Book & Cover';
-                if (books.length > 1) {
-                    delBtn.classList.remove('hidden');
-                } else {
-                    delBtn.classList.add('hidden');
-                }
+                delBtn.classList.toggle('hidden', books.length <= 1);
+
                 document.getElementById('modal-title').value = book.title;
                 document.getElementById('modal-author').value = book.author;
                 document.getElementById('modal-current').value = book.currentPage;
                 document.getElementById('modal-total').value = book.totalPages;
 
                 const existingCover = book.coverUrl || '';
+
                 if (existingCover.startsWith('data:image')) {
                     uploadedCoverDataUrl = existingCover;
                     document.getElementById('modal-cover').value = '';
@@ -614,11 +800,7 @@
                 } else {
                     document.getElementById('modal-cover').value = existingCover;
                     statusEl.classList.add('hidden');
-                    if (existingCover) {
-                        clearBtn.classList.remove('hidden');
-                    } else {
-                        clearBtn.classList.add('hidden');
-                    }
+                    clearBtn.classList.toggle('hidden', !existingCover);
                 }
             }
 
@@ -636,7 +818,11 @@
 
             const author = document.getElementById('modal-author').value.trim() || 'Unknown Author';
             const totalPages = Math.max(1, parseInt(document.getElementById('modal-total').value, 10) || 100);
-            const currentPage = Math.min(totalPages, Math.max(0, parseInt(document.getElementById('modal-current').value, 10) || 0));
+            const currentPage = Math.min(
+                totalPages,
+                Math.max(0, parseInt(document.getElementById('modal-current').value, 10) || 0)
+            );
+
             const coverUrl = uploadedCoverDataUrl || document.getElementById('modal-cover').value.trim();
 
             playChime();
@@ -650,9 +836,11 @@
                     totalPages,
                     coverUrl
                 });
+
                 activeBookIndex = books.length - 1;
             } else {
                 const book = books[activeBookIndex];
+
                 book.title = title;
                 book.author = author;
                 book.currentPage = currentPage;
@@ -667,35 +855,81 @@
 
         function deleteCurrentBook() {
             if (books.length <= 1) return;
+
             playClick();
+
             books.splice(activeBookIndex, 1);
             activeBookIndex = Math.max(0, activeBookIndex - 1);
+
             closeBookModal();
             renderBook();
             saveState();
         }
 
-        // Theme Menu
+        // THEME MENU
         function toggleThemeMenu() {
             playClick();
             document.getElementById('theme-menu').classList.toggle('hidden');
         }
 
-        function changeTheme(themeName) {
-            playChime();
+        function normalizeTheme(themeName) {
+            const legacyThemes = {
+                strawberry: 'aqua',
+                rose: 'powder-rose',
+                vanilla: 'butterscotch',
+                sage: 'pistachio'
+            };
+
+            const normalized = legacyThemes[themeName] || themeName;
+
+            const availableThemes = [
+                'aqua',
+                'mint',
+                'lemon',
+                'ice-blue',
+                'powder-rose',
+                'apricot',
+                'cotton-candy',
+                'mint-dew',
+                'pistachio',
+                'butterscotch'
+            ];
+
+            return availableThemes.includes(normalized) ? normalized : 'aqua';
+        }
+
+        function applyTheme(themeName) {
+            const normalized = normalizeTheme(themeName);
             const root = document.documentElement;
-            if (themeName === 'strawberry') {
+
+            if (normalized === 'aqua') {
                 root.removeAttribute('data-theme');
             } else {
-                root.setAttribute('data-theme', themeName);
+                root.setAttribute('data-theme', normalized);
             }
+
+            document.querySelectorAll('[data-theme-choice]').forEach(button => {
+                const isActive = button.dataset.themeChoice === normalized;
+                button.classList.toggle('active', isActive);
+                button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            });
+
+            return normalized;
+        }
+
+        function changeTheme(themeName) {
+            playChime();
+
+            const normalized = applyTheme(themeName);
+
             try {
-                localStorage.setItem('boss_reading_theme', themeName);
+                localStorage.setItem('boss_reading_theme', normalized);
             } catch (e) {}
+
             document.getElementById('theme-menu').classList.add('hidden');
         }
 
-        // Persistence
+        // SAVE DATA
         function saveState() {
             try {
                 localStorage.setItem('boss_reading_widget_data', JSON.stringify({
@@ -705,22 +939,30 @@
             } catch (e) {}
         }
 
+        // LOAD DATA AND THEME
         function loadState() {
             try {
                 const savedTheme = localStorage.getItem('boss_reading_theme');
-                if (savedTheme) changeTheme(savedTheme);
+                const activeTheme = applyTheme(savedTheme || 'aqua');
+
+                localStorage.setItem('boss_reading_theme', activeTheme);
 
                 const raw = localStorage.getItem('boss_reading_widget_data');
+
                 if (raw) {
                     const data = JSON.parse(raw);
+
                     if (Array.isArray(data.books) && data.books.length > 0) {
                         books = data.books;
                     }
+
                     if (typeof data.activeBookIndex === 'number') {
                         activeBookIndex = data.activeBookIndex;
                     }
                 }
-            } catch (e) {}
+            } catch (e) {
+                applyTheme('aqua');
+            }
         }
 
         window.onload = function() {
